@@ -1,0 +1,50 @@
+# Linea Besu Configuration
+
+# Network
+network="linea-mainnet"
+network-id=59144
+genesis-file="/etc/linea/genesis.json"
+
+# Data
+data-path="/var/lib/linea"
+sync-mode="SNAP"
+
+# P2P
+p2p-enabled=true
+p2p-host="0.0.0.0"
+p2p-port=30303
+max-peers=50
+
+# Discovery
+discovery-enabled=true
+bootnodes=[
+  "enode://ca2f06f4e67e0d5f7e6f8e1d2c3b4a5f6e7d8c9b0a1f2e3d4c5b6a7f8e9d0c1b2@linea-mainnet-bootnode-1.infura.io:30303",
+  "enode://ab3f07f5f8e1d2c3b4a5f6e7d8c9b0a1f2e3d4c5b6a7f8e9d0c1b2a3f4e5d6c7@linea-mainnet-bootnode-2.infura.io:30303"
+]
+
+# RPC
+rpc-http-enabled=true
+rpc-http-host="0.0.0.0"
+rpc-http-port=8545
+rpc-http-cors-origins=["*"]
+rpc-http-api=["ETH", "NET", "WEB3", "TRACE", "TXPOOL", "LINEA"]
+
+# WebSocket
+rpc-ws-enabled=true
+rpc-ws-host="0.0.0.0"
+rpc-ws-port=8546
+rpc-ws-api=["ETH", "NET", "WEB3"]
+
+# Metrics
+metrics-enabled=true
+metrics-host="0.0.0.0"
+metrics-port=9545
+
+# Logging
+logging="INFO"
+
+# Performance
+Xplugin-linea-l1-rpc-endpoint=""
+
+# Engine API (for future sequencer integration)
+engine-rpc-enabled=false

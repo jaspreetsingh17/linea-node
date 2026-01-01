@@ -1,0 +1,27 @@
+[Unit]
+Description=Linea Besu Node
+Documentation=https://docs.linea.build/
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=linea
+Group=linea
+
+Environment="JAVA_OPTS=-Xmx8g -Xms4g"
+
+ExecStart=/usr/local/bin/besu \
+    --config-file=/etc/linea/config.toml
+
+Restart=on-failure
+RestartSec=10
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=linea-besu
+
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,55 @@
+version: '3.8'
+
+services:
+  linea-node:
+    image: consensys/linea-besu:latest
+    container_name: linea-node
+    restart: unless-stopped
+    ports:
+      - "8545:8545"
+      - "8546:8546"
+      - "30303:30303"
+      - "30303:30303/udp"
+      - "9545:9545"
+    volumes:
+      - linea-data:/var/lib/besu
+      - ./genesis.json:/etc/linea/genesis.json:ro
+    environment:
+      - JAVA_OPTS=-Xmx8g -Xms4g
+    command:
+      - --network=linea-mainnet
+      - --data-path=/var/lib/besu
+      - --rpc-http-enabled=true
+      - --rpc-http-host=0.0.0.0
+      - --rpc-http-port=8545
+      - --rpc-http-cors-origins=*
+      - --rpc-http-api=ETH,NET,WEB3,TRACE,TXPOOL
+      - --rpc-ws-enabled=true
+      - --rpc-ws-host=0.0.0.0
+      - --rpc-ws-port=8546
+      - --rpc-ws-api=ETH,NET,WEB3
+      - --p2p-enabled=true
+      - --p2p-host=0.0.0.0
+      - --p2p-port=30303
+      - --max-peers=50
+      - --metrics-enabled=true
+      - --metrics-host=0.0.0.0
+      - --metrics-port=9545
+      - --sync-mode=SNAP
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8545"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "100m"
+        max-file: "5"
+
+volumes:
+  linea-data:
+
+networks:
+  default:
+    name: linea-network
