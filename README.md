@@ -36,7 +36,7 @@ Linea is a zkEVM Layer 2 rollup by Consensys, using zero-knowledge proofs for Et
 ## Quick Start
 
 ```bash
-git clone https://github.com/your-username/linea-node.git
+git clone https://github.com/jaspreetsingh17/linea-node.git
 cd linea-node
 chmod +x scripts/install.sh
 ./scripts/install.sh
